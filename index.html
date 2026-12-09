@@ -1,35 +1,41 @@
- class Product:
-    def __init__(self, name, price):
-        self.name = name
-        self.price = price
+class Ticket:
+    created_count = 0
 
-    def total_price(self, quantity):
-        return self.price * quantity
-
-
-class DeliveryProduct(Product):
-    def __init__(self, name, price, delivery_fee):
-        super().__init__(name, price)
-        self.delivery_fee = delivery_fee
-
-    def total_price(self, quantity):
-        return super().total_price(quantity) + self.delivery_fee
+    def __init__(self):
+        Ticket.created_count += 1
+        self.ticket_no = Ticket.created_count
 
 
-class DiscountedProduct(Product):
-    def __init__(self, name, price, discount_per_item):
-        super().__init__(name, price)
-        self.discount_per_item = discount_per_item
+t1 = Ticket()
+t2 = Ticket()
+t3 = Ticket()
 
-    def total_price(self, quantity):
-        return super().total_price(quantity) - self.discount_per_item * quantity
+print(t1.ticket_no, t2.ticket_no, t3.ticket_no)
+print(Ticket.created_count)
 
 
-products = [
-    Product("Vở", 20000),
-    DeliveryProduct("Vở", 20000, 10000),
-    DiscountedProduct("Vở", 20000, 2000)
-]
+class Cart:
+    def __init__(self):
+        self.items = []
 
-for p in products:
-    print(p.total_price(3))
+    def add_item(self, name):
+        self.items.append(name)
+
+
+c1 = Cart()
+c2 = Cart()
+c1.add_item("Bút")
+print(c1.items, c2.items)
+
+
+class Cart:
+    items = []
+
+    def add_item(self, name):
+        self.items.append(name)
+
+
+c3 = Cart()
+c4 = Cart()
+c3.add_item("Bút")
+print(c3.items, c4.items)
