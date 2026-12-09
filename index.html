@@ -1,38 +1,35 @@
-class Square:
-    def __init__(self, side):
-        self.side = side
+ class Product:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
 
-    def area(self):
-        return self.side * self.side
-
-
-class Rectangle:
-    def __init__(self, width, height):
-        self.width = width
-        self.height = height
-
-    def area(self):
-        return self.width * self.height
+    def total_price(self, quantity):
+        return self.price * quantity
 
 
-class Triangle:
-    def __init__(self, base, height):
-        self.base = base
-        self.height = height
+class DeliveryProduct(Product):
+    def __init__(self, name, price, delivery_fee):
+        super().__init__(name, price)
+        self.delivery_fee = delivery_fee
 
-    def area(self):
-        return (self.base * self.height) / 2
-
-
-def total_area(shapes):
-    total = 0
-    for shape in shapes:
-        total = total + shape.area()
-    return total
+    def total_price(self, quantity):
+        return super().total_price(quantity) + self.delivery_fee
 
 
-print(Square(4).area())
-print(Rectangle(6, 4).area())
-print(Triangle(4, 3).area())
-print(total_area([Square(4), Rectangle(6, 4), Triangle(4, 3)]))
-print(total_area([]))
+class DiscountedProduct(Product):
+    def __init__(self, name, price, discount_per_item):
+        super().__init__(name, price)
+        self.discount_per_item = discount_per_item
+
+    def total_price(self, quantity):
+        return super().total_price(quantity) - self.discount_per_item * quantity
+
+
+products = [
+    Product("Vở", 20000),
+    DeliveryProduct("Vở", 20000, 10000),
+    DiscountedProduct("Vở", 20000, 2000)
+]
+
+for p in products:
+    print(p.total_price(3))
