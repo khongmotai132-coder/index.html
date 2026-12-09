@@ -1,16 +1,38 @@
-print(len("Python"))
-print(len([10, 20, 30]))
-print(len({"tên": "Lan", "điểm": 8}))
+class Square:
+    def __init__(self, side):
+        self.side = side
 
-print(max([7, 3, 9]))
-print(max((4, 12, 5)))
-print(max("abc"))
-
-
-def combine(a, b):
-    return a + b
+    def area(self):
+        return self.side * self.side
 
 
-print(combine(2, 3))
-print(combine("Py", "thon"))
-print(combine([1, 2], [3]))
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+
+class Triangle:
+    def __init__(self, base, height):
+        self.base = base
+        self.height = height
+
+    def area(self):
+        return (self.base * self.height) / 2
+
+
+def total_area(shapes):
+    total = 0
+    for shape in shapes:
+        total = total + shape.area()
+    return total
+
+
+print(Square(4).area())
+print(Rectangle(6, 4).area())
+print(Triangle(4, 3).area())
+print(total_area([Square(4), Rectangle(6, 4), Triangle(4, 3)]))
+print(total_area([]))
