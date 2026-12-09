@@ -1,41 +1,27 @@
-class Ticket:
-    created_count = 0
+class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
 
-    def __init__(self):
-        Ticket.created_count += 1
-        self.ticket_no = Ticket.created_count
+    @staticmethod
+    def parse_text(text):
+        name, score = text.split("|")
+        return name, int(score)
 
+    @staticmethod
+    def is_valid_score(score):
+        return 0 <= score <= 10
 
-t1 = Ticket()
-t2 = Ticket()
-t3 = Ticket()
-
-print(t1.ticket_no, t2.ticket_no, t3.ticket_no)
-print(Ticket.created_count)
-
-
-class Cart:
-    def __init__(self):
-        self.items = []
-
-    def add_item(self, name):
-        self.items.append(name)
+    @classmethod
+    def from_text(cls, text):
+        name, score = cls.parse_text(text)
+        return cls(name, score)
 
 
-c1 = Cart()
-c2 = Cart()
-c1.add_item("Bút")
-print(c1.items, c2.items)
+print(Student.parse_text("Lan|8"))
 
+s = Student.from_text("Lan|8")
+print(s.name, s.score)
 
-class Cart:
-    items = []
-
-    def add_item(self, name):
-        self.items.append(name)
-
-
-c3 = Cart()
-c4 = Cart()
-c3.add_item("Bút")
-print(c3.items, c4.items)
+for score in [-1, 0, 8, 10, 11]:
+    print(Student.is_valid_score(score))
