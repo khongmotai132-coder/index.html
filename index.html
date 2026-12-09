@@ -1,27 +1,32 @@
-class Student:
-    def __init__(self, name, score):
-        self.name = name
-        self.score = score
+class Product:
+    discount_percent = 0
+
+    def __init__(self, price):
+        self.price = price
+
+    def final_price(self):
+        return self.price * (100 - Product.discount_percent) // 100
 
     @staticmethod
-    def parse_text(text):
-        name, score = text.split("|")
-        return name, int(score)
-
-    @staticmethod
-    def is_valid_score(score):
-        return 0 <= score <= 10
+    def is_valid_discount(rate):
+        return 0 <= rate <= 100
 
     @classmethod
-    def from_text(cls, text):
-        name, score = cls.parse_text(text)
-        return cls(name, score)
+    def set_discount(cls, rate):
+        if cls.is_valid_discount(rate):
+            cls.discount_percent = rate
 
 
-print(Student.parse_text("Lan|8"))
+p1 = Product(20000)
+p2 = Product(30000)
+print(p1.final_price(), p2.final_price())
 
-s = Student.from_text("Lan|8")
-print(s.name, s.score)
+Product.set_discount(10)
+print(p1.final_price(), p2.final_price())
 
-for score in [-1, 0, 8, 10, 11]:
-    print(Student.is_valid_score(score))
+Product.set_discount(120)
+print(p1.final_price(), p2.final_price())
+
+p1.price = 40000
+print(p1.final_price(), p2.final_price())
+print(Product.discount_percent)
